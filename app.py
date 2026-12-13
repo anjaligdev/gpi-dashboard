@@ -53,3 +53,8 @@ st.dataframe(ranked[["state", "GPI", "gap"]].head(10), hide_index=True)
 st.subheader(f"GPI Trend: {state}")
 trend = all_df[all_df["state"] == state].sort_values("year")
 st.line_chart(trend.set_index("year")["GPI"])
+
+st.subheader("Compare States")
+picked = st.multiselect("Choose states to compare", sorted(all_df["state"].unique()), default=["India"])
+compare = all_df[all_df["state"].isin(picked)]
+st.line_chart(compare.pivot(index="year", columns="state", values="GPI"))
