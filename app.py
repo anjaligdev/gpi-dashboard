@@ -42,7 +42,7 @@ with tab1:
         "Students": [data["sec_boys"], data["sec_girls"]]
     })
 
-    st.bar_chart(chart.set_index("Gender"))
+    st.bar_chart(chart, x="Gender", y="Students", color="Gender")
 
 # Display data
 with tab5:
