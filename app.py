@@ -2,14 +2,15 @@ import streamlit as st
 import pandas as pd
 
 # Load data
-df = pd.read_csv("data/gpi_2025-26.csv")
+all_df = pd.read_csv("data/gpi_all_years.csv")
 
 # Calculate GPI
-df["GPI"] = (df["sec_girls"] / df["sec_boys"]).round(4)
+all_df["GPI"] = (all_df["sec_girls"] / all_df["sec_boys"]).round(4)
 
 # Dashboard title
 st.title("Gender Parity Index Dashboard")
-st.write("Academic Year: 2025-26")
+year = st.selectbox("Select Academic Year", sorted(all_df["year"].unique(), reverse=True))
+df = all_df[all_df["year"] == year].copy()
 
 # State selector
 state = st.selectbox("Select State", df["state"])
