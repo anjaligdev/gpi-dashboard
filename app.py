@@ -49,3 +49,7 @@ states = df[df["state"] != "India"].copy()
 states["gap"] = (states["GPI"] - 1).abs().round(4)
 ranked = states.sort_values("gap", ascending=False)
 st.dataframe(ranked[["state", "GPI", "gap"]].head(10), hide_index=True)
+
+st.subheader(f"GPI Trend: {state}")
+trend = all_df[all_df["state"] == state].sort_values("year")
+st.line_chart(trend.set_index("year")["GPI"])
