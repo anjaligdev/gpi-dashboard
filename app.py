@@ -58,3 +58,12 @@ st.subheader("Compare States")
 picked = st.multiselect("Choose states to compare", sorted(all_df["state"].unique()), default=["India"])
 compare = all_df[all_df["state"].isin(picked)]
 st.line_chart(compare.pivot(index="year", columns="state", values="GPI"))
+
+st.subheader("Change in Gender Gap: 2022-23 to 2025-26")
+wide = all_df[all_df["state"] != "India"].pivot(index="state", columns="year", values="GPI")
+change = wide[["2022-23", "2025-26"]].copy()
+change["improvement"] = ((change["2022-23"] - 1).abs() - (change["2025-26"] - 1).abs()).round(4)
+st.write("Most Improved")
+st.dataframe(change[change["improvement"] > 0].sort_values("improvement", ascending=False).head(5))
+st.write("Most Declined")
+st.dataframe(change[change["improvement"] < 0].sort_values("improvement").head(5))
