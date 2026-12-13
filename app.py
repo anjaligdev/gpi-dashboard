@@ -43,3 +43,8 @@ st.bar_chart(chart.set_index("Gender"))
 # Display data
 st.subheader("State Data")
 st.dataframe(df)
+st.subheader("States with the Widest Gender Gap")
+states = df[df["state"] != "India"].copy()
+states["gap"] = (states["GPI"] - 1).abs().round(4)
+ranked = states.sort_values("gap", ascending=False)
+st.dataframe(ranked[["state", "GPI", "gap"]].head(10), hide_index=True)
